@@ -5,6 +5,8 @@
 
 POWERSUIT.Hooks["HUDPaintBackground"] = function(weapon)
 
+	WGL.Component(weapon, "MorphBallHUD", weapon);
+
 	-- Do nothing if we do not persist HUD, or if the power suit is in use.
 	if (!GetConVar("mp_options_keephud"):GetBool() || weapon:IsActiveWeapon(LocalPlayer())) then return; end
 

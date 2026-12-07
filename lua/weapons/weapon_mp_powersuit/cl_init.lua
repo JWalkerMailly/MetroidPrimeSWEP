@@ -15,7 +15,6 @@ function POWERSUIT:DrawHUDBackground()
 	local damage = math.pow((self.HealthState.next || 0) - CurTime(), 3) * 1.5;
 	WGL.Texture(self.DamageFlash, 0, 0, ScrW(), ScrH(), 255, 200, 0, 20 * WGL.Clamp(damage));
 	WGL.Component(self, "PowerSuitHUD", self, damage);
-	WGL.Component(self, "MorphBallHUD", self, damage);
 
 	-- Render helpers.
 	if (!GetConVar("mp_options_gesturehelp"):GetBool()) then return; end
