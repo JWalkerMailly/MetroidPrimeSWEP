@@ -1,8 +1,11 @@
 
+local cheatSpiderEverywhere = GetConVar("mp_cheats_spidereverywhere");
+
 function MORPHBALL:SurfaceValid(surfaceProps)
 	if (!surfaceProps) then return false; end
 	local surfaceData = util.GetSurfaceData(surfaceProps);
 	if (!surfaceData) then return false; end
+	if (cheatSpiderEverywhere:GetBool()) then return true; end
 	return game.MetroidPrimeSpiderSurfaces.Cache[surfaceData.name];
 end
 

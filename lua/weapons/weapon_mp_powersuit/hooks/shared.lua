@@ -71,8 +71,12 @@ POWERSUIT.Hooks["PlayerPostThink"] = function(weapon, ply)
 
 	-- Clamp player health to prevent going over energy tank capacity.
 	local maxHealth = weapon.Helmet:GetMaxEnergy() * 100 + 99;
-	if (ply:Armor() > 0)                 then ply:SetArmor(0);             end
 	if (ply:Health() > maxHealth)        then ply:SetHealth(maxHealth);    end
+
+	-- For some reason health is shared but not armor and maxhealth.
+	if (!SERVER) then return end
+
+	if (ply:Armor() > 0)                 then ply:SetArmor(0);             end
 	if (ply:GetMaxHealth() != maxHealth) then ply:SetMaxHealth(maxHealth); end
 end
 
